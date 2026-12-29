@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="7.25in" height="3.6102in" viewBox="0 0 980 488">
+  <title>Overall Framework and Scope-Controlled Iterative Repair Workflow</title>
+  <rect x="0" y="0" width="980" height="488" fill="#ffffff"/>
+  <g id="stage-zones">
+    <rect x="10" y="58" width="166" height="344" rx="7" fill="#f8fafc" stroke="#cfd9e2" stroke-width="0.9"/>
+    <text x="93.0" y="22.0" font-family="DejaVu Sans" font-size="12.0" fill="#193851" text-anchor="middle" font-weight="bold">1. Draft Generation</text>
+    <rect x="190" y="58" width="180" height="344" rx="7" fill="#f8fafc" stroke="#cfd9e2" stroke-width="0.9"/>
+    <text x="280.0" y="22.0" font-family="DejaVu Sans" font-size="12.0" fill="#193851" text-anchor="middle" font-weight="bold">2. Execution &amp; Diagnosis</text>
+    <rect x="384" y="58" width="404" height="344" rx="7" fill="#f7fbfa" stroke="#bdd8d3" stroke-width="0.9"/>
+    <text x="586.0" y="22.0" font-family="DejaVu Sans" font-size="12.0" fill="#00786c" text-anchor="middle" font-weight="bold">3. Scope-Controlled Repair Loop (Public Tests Only)</text>
+    <rect x="816" y="58" width="154" height="344" rx="7" fill="#f6f9fd" stroke="#c5d4e8" stroke-width="0.9"/>
+    <text x="893.0" y="22.0" font-family="DejaVu Sans" font-size="12.0" fill="#345e98" text-anchor="middle" font-weight="bold">4. Isolated Scoring</text>
+  </g>
+  <g id="start-end-anchors">
+    <rect x="65" y="65" width="56" height="15.5" rx="7.5" fill="#193851"/>
+    <text x="93.0" y="76.0" font-family="DejaVu Sans" font-size="8.4" fill="#ffffff" text-anchor="middle" font-weight="bold">START</text>
+    <rect x="868" y="376" width="50" height="15.5" rx="7.5" fill="#345e98"/>
+    <text x="893.0" y="387.0" font-family="DejaVu Sans" font-size="8.4" fill="#ffffff" text-anchor="middle" font-weight="bold">END</text>
+  </g>
+  <g id="isolation-boundary">
+    <line x1="802" y1="8" x2="802" y2="462" stroke="#345e98" stroke-width="1.35" stroke-dasharray="5.5 4"/>
+  <g>
+    <rect x="728.0" y="462.0" width="148.0" height="16.0" rx="3.5" fill="#ffffff" stroke="#c5d4e8" stroke-width="0.75"/>
+    <text x="802.0" y="473.1" font-family="DejaVu Sans" font-size="8.9" fill="#345e98" text-anchor="middle" font-weight="bold">Public | Private boundary</text>
+  </g>
+  </g>
+  <g id="stage-1-draft">
+  <g>
+    <rect x="20" y="92" width="146" height="72" rx="6" ry="6" fill="#f1f5f8" stroke="#193851" stroke-width="1.15"/>
+    <text x="93.0" y="110.2" font-family="DejaVu Sans" font-size="11.0" fill="#193851" text-anchor="middle" font-weight="bold">Class Specification</text>
+    <line x1="30" y1="116.8" x2="156" y2="116.8" stroke="#193851" stroke-opacity="0.22" stroke-width="0.8"/>
+    <text x="93.0" y="130.8" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="middle">Skeleton &amp; docstrings</text>
+    <text x="93.0" y="144.6" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="middle">Public test suite</text>
+    <text x="93.0" y="158.4" font-family="DejaVu Sans" font-size="9.9" fill="#607789" text-anchor="middle" font-style="italic">RQ4: compact spec</text>
+  </g>
+  <g>
+    <rect x="20" y="184" width="146" height="108" rx="6" ry="6" fill="#e6edf3" stroke="#193851" stroke-width="1.35"/>
+    <text x="93.0" y="202.2" font-family="DejaVu Sans" font-size="11.0" fill="#193851" text-anchor="middle" font-weight="bold">Initial Draft A</text>
+    <line x1="30" y1="208.8" x2="156" y2="208.8" stroke="#193851" stroke-opacity="0.22" stroke-width="0.8"/>
+    <text x="93.0" y="222.8" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="middle">LLM gen (≤2,048 tok)</text>
+    <text x="93.0" y="236.6" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="middle">Retry 3,072 on limit</text>
+    <text x="93.0" y="250.4" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="middle">Auto missing-import fix</text>
+    <text x="93.0" y="264.2" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="middle">SHA-256 frozen (RQ1–3)</text>
+    <text x="93.0" y="278.0" font-family="DejaVu Sans" font-size="9.9" fill="#607789" text-anchor="middle" font-style="italic">Incumbent (round 0)</text>
+  </g>
+  <g>
+    <rect x="20" y="314" width="146" height="74" rx="6" ry="6" fill="#ffffff" stroke="#607789" stroke-width="1.0" stroke-dasharray="5 3.5"/>
+    <text x="93.0" y="332.2" font-family="DejaVu Sans" font-size="11.0" fill="#32465a" text-anchor="middle" font-weight="bold">Token Baseline</text>
+    <line x1="30" y1="338.8" x2="156" y2="338.8" stroke="#607789" stroke-opacity="0.22" stroke-width="0.8"/>
+    <text x="93.0" y="352.8" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="middle">Log draft cost T<tspan dy="2.4" font-size="7.8" font-style="italic">A</tspan><tspan dy="-2.4">&#8203;</tspan></text>
+    <text x="93.0" y="367.0" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="middle">Repair cost R = T − T<tspan dy="2.4" font-size="7.8" font-style="italic">A</tspan><tspan dy="-2.4">&#8203;</tspan></text>
+    <text x="93.0" y="381.2" font-family="DejaVu Sans" font-size="9.9" fill="#607789" text-anchor="middle" font-style="italic">Zero repair on pass</text>
+  </g>
+  </g>
+  <g id="stage-2-diagnosis">
+  <g>
+    <rect x="200" y="68" width="160" height="56" rx="6" ry="6" fill="#f1f5f8" stroke="#193851" stroke-width="1.15"/>
+    <text x="280.0" y="86.2" font-family="DejaVu Sans" font-size="11.0" fill="#193851" text-anchor="middle" font-weight="bold">Public Test Runner</text>
+    <line x1="210" y1="92.8" x2="350" y2="92.8" stroke="#193851" stroke-opacity="0.22" stroke-width="0.8"/>
+    <text x="280.0" y="106.8" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="middle">Isolated temp dir (60 s)</text>
+    <text x="280.0" y="120.3" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="middle">Run public unit tests</text>
+  </g>
+  <g>
+    <polygon points="280.0,137.0 334.0,158.0 280.0,179.0 226.0,158.0" fill="#ffffff" stroke="#00786c" stroke-width="1.3"/>
+    <text x="280.0" y="155.8" font-family="DejaVu Sans" font-size="9.4" fill="#00786c" text-anchor="middle" font-weight="bold">All public</text>
+    <text x="280.0" y="167.4" font-family="DejaVu Sans" font-size="9.4" fill="#00786c" text-anchor="middle" font-weight="bold">tests pass?</text>
+  </g>
+  <g>
+    <rect x="200" y="198" width="160" height="82" rx="6" ry="6" fill="#f1f5f8" stroke="#193851" stroke-width="1.15"/>
+    <text x="280.0" y="216.2" font-family="DejaVu Sans" font-size="11.0" fill="#193851" text-anchor="middle" font-weight="bold">AST &amp; Failure Diagnosis</text>
+    <line x1="210" y1="222.8" x2="350" y2="222.8" stroke="#193851" stroke-opacity="0.22" stroke-width="0.8"/>
+    <text x="280.0" y="236.8" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="middle">Parse test names &amp; trace</text>
+    <text x="280.0" y="250.3" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="middle">Map failing method set F</text>
+    <text x="280.0" y="263.8" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="middle">Parse Python class AST</text>
+    <text x="280.0" y="277.3" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="middle">Compute scope |F|</text>
+  </g>
+  <g>
+    <rect x="200" y="300" width="160" height="88" rx="6" ry="6" fill="#fdf1ec" stroke="#b34b24" stroke-width="1.25"/>
+    <text x="280.0" y="318.2" font-family="DejaVu Sans" font-size="11.0" fill="#b34b24" text-anchor="middle" font-weight="bold">Continuation Gate</text>
+    <line x1="210" y1="324.8" x2="350" y2="324.8" stroke="#b34b24" stroke-opacity="0.22" stroke-width="0.8"/>
+    <text x="280.0" y="338.8" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="middle">RQ1–3: &lt;2 rds, &lt;3,600 tok</text>
+    <text x="280.0" y="352.3" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="middle">RQ4: + diagnostic stop &amp;</text>
+    <text x="280.0" y="365.8" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="middle">  dynamic repair budget</text>
+    <text x="280.0" y="379.3" font-family="DejaVu Sans" font-size="9.9" fill="#b34b24" text-anchor="middle" font-style="italic">Stop → freeze incumbent</text>
+  </g>
+  </g>
+  <g id="stage-3-repair">
+  <g>
+    <rect x="396" y="68" width="240" height="58" rx="6" ry="6" fill="#f3eff7" stroke="#77568c" stroke-width="1.1" stroke-dasharray="5 3.5"/>
+    <rect x="564.0" y="74.0" width="65.0" height="15.0" rx="3.5" fill="#77568c"/>
+    <text x="596.5" y="84.6" font-family="DejaVu Sans" font-size="8.2" fill="#ffffff" text-anchor="middle" font-weight="bold">RQ3: E / F</text>
+    <text x="405.0" y="86.2" font-family="DejaVu Sans" font-size="11.0" fill="#77568c" text-anchor="start" font-weight="bold">Pre-Repair Plan</text>
+    <line x1="404" y1="93" x2="628" y2="93" stroke="#77568c" stroke-opacity="0.22" stroke-width="0.8"/>
+    <text x="405.0" y="107.2" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="start">E: text plan (260 tok)</text>
+    <text x="405.0" y="120.6" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="start">F: SysML state + activity (2×220 tok)</text>
+  </g>
+  <g>
+    <rect x="396" y="144" width="240" height="102" rx="6" ry="6" fill="#eef3fb" stroke="#345e98" stroke-width="1.25"/>
+    <rect x="553.6" y="150.0" width="75.4" height="15.0" rx="3.5" fill="#345e98"/>
+    <text x="591.3" y="160.6" font-family="DejaVu Sans" font-size="8.2" fill="#ffffff" text-anchor="middle" font-weight="bold">B / Fallback</text>
+    <text x="405.0" y="162.2" font-family="DejaVu Sans" font-size="11.0" fill="#345e98" text-anchor="start" font-weight="bold">Whole-Class Repair</text>
+    <line x1="404" y1="169" x2="628" y2="169" stroke="#345e98" stroke-opacity="0.22" stroke-width="0.8"/>
+    <text x="405.0" y="183.2" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="start">Policy B, or Policy D fallback (|F| ≥ 3 or 0)</text>
+    <text x="405.0" y="196.8" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="start">Full class + failure summary (≤2,048 tok)</text>
+  </g>
+    <g id="scope-strip-whole">
+      <rect x="405" y="211" width="222" height="26" rx="4" fill="#ffffff" stroke="#b9cbe4" stroke-width="0.8"/>
+      <text x="412.0" y="227.0" font-family="DejaVu Sans" font-size="8.6" fill="#345e98" text-anchor="start" font-weight="bold">class C:</text>
+      <rect x="458" y="215" width="37" height="18" rx="3" fill="#d7e4f7" stroke="#345e98" stroke-width="0.7"/>
+      <text x="476.5" y="227.0" font-family="DejaVu Sans" font-size="7.8" fill="#193851" text-anchor="middle" font-weight="bold">__init__</text>
+      <rect x="499" y="215" width="37" height="18" rx="3" fill="#d7e4f7" stroke="#345e98" stroke-width="0.7"/>
+      <text x="517.5" y="227.0" font-family="DejaVu Sans" font-size="7.8" fill="#193851" text-anchor="middle" font-weight="bold">m1()</text>
+      <rect x="540" y="215" width="37" height="18" rx="3" fill="#d7e4f7" stroke="#345e98" stroke-width="0.7"/>
+      <text x="558.5" y="227.0" font-family="DejaVu Sans" font-size="7.8" fill="#193851" text-anchor="middle" font-weight="bold">m2()</text>
+      <rect x="581" y="215" width="37" height="18" rx="3" fill="#d7e4f7" stroke="#345e98" stroke-width="0.7"/>
+      <text x="599.5" y="227.0" font-family="DejaVu Sans" font-size="7.8" fill="#193851" text-anchor="middle" font-weight="bold">m3()</text>
+    </g>
+  <g>
+    <rect x="396" y="262" width="240" height="128" rx="6" ry="6" fill="#e4f5ef" stroke="#00786c" stroke-width="1.45"/>
+    <rect x="569.2" y="268.0" width="59.8" height="15.0" rx="3.5" fill="#00786c"/>
+    <text x="599.1" y="278.6" font-family="DejaVu Sans" font-size="8.2" fill="#ffffff" text-anchor="middle" font-weight="bold">D / Local</text>
+    <text x="405.0" y="280.2" font-family="DejaVu Sans" font-size="11.0" fill="#00786c" text-anchor="start" font-weight="bold">Method-First Repair</text>
+    <line x1="404" y1="287" x2="628" y2="287" stroke="#00786c" stroke-opacity="0.22" stroke-width="0.8"/>
+    <text x="405.0" y="301.2" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="start">|F| ∈ {1, 2} &amp; parseable AST (or 1 missing)</text>
+    <text x="405.0" y="314.7" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="start">Priority: __init__ → active → callees → errors</text>
+    <text x="405.0" y="328.2" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="start">Local prompt (≤520 / RQ4: 420) + AST splice</text>
+  </g>
+    <g id="scope-strip-local">
+      <rect x="405" y="355" width="222" height="26" rx="4" fill="#ffffff" stroke="#a7d2ca" stroke-width="0.8"/>
+      <text x="412.0" y="371.0" font-family="DejaVu Sans" font-size="8.6" fill="#00786c" text-anchor="start" font-weight="bold">class C:</text>
+      <rect x="458" y="359" width="37" height="18" rx="3" fill="#f1f5f8" stroke="#bac6cf" stroke-width="0.7" stroke-dasharray="2.5 2"/>
+      <text x="476.5" y="371.0" font-family="DejaVu Sans" font-size="7.6" fill="#607789" text-anchor="middle">__init__</text>
+      <rect x="499" y="359" width="37" height="18" rx="3" fill="#f1f5f8" stroke="#bac6cf" stroke-width="0.7" stroke-dasharray="2.5 2"/>
+      <text x="517.5" y="371.0" font-family="DejaVu Sans" font-size="7.6" fill="#607789" text-anchor="middle">m1()</text>
+      <rect x="540" y="359" width="39" height="18" rx="3" fill="#00786c" stroke="#00786c" stroke-width="0.8"/>
+      <text x="559.5" y="371.0" font-family="DejaVu Sans" font-size="7.6" fill="#ffffff" text-anchor="middle" font-weight="bold">m2* fix</text>
+      <rect x="581" y="359" width="37" height="18" rx="3" fill="#f1f5f8" stroke="#bac6cf" stroke-width="0.7" stroke-dasharray="2.5 2"/>
+      <text x="599.5" y="371.0" font-family="DejaVu Sans" font-size="7.6" fill="#607789" text-anchor="middle">m3()</text>
+    </g>
+  <g>
+    <rect x="658" y="160" width="120" height="144" rx="6" ry="6" fill="#f1f5f8" stroke="#193851" stroke-width="1.25"/>
+    <text x="718.0" y="178.2" font-family="DejaVu Sans" font-size="11.0" fill="#193851" text-anchor="middle" font-weight="bold">Retest &amp; Accept</text>
+    <line x1="668" y1="184.8" x2="768" y2="184.8" stroke="#193851" stroke-opacity="0.22" stroke-width="0.8"/>
+    <text x="718.0" y="198.8" font-family="DejaVu Sans" font-size="9.8" fill="#32465a" text-anchor="middle">Run public tests</text>
+    <text x="718.0" y="212.8" font-family="DejaVu Sans" font-size="9.8" fill="#32465a" text-anchor="middle">on full class</text>
+    <text x="718.0" y="226.8" font-family="DejaVu Sans" font-size="9.8" fill="#32465a" text-anchor="middle">No regression on</text>
+    <text x="718.0" y="240.8" font-family="DejaVu Sans" font-size="9.8" fill="#32465a" text-anchor="middle">passed tests</text>
+    <text x="718.0" y="254.8" font-family="DejaVu Sans" font-size="9.8" fill="#32465a" text-anchor="middle">Keep only if</text>
+    <text x="718.0" y="268.8" font-family="DejaVu Sans" font-size="9.8" fill="#32465a" text-anchor="middle">failures drop</text>
+    <text x="718.0" y="282.8" font-family="DejaVu Sans" font-size="9.8" fill="#607789" text-anchor="middle" font-style="italic">Else mark stalled</text>
+  </g>
+  </g>
+  <g id="stage-4-scoring">
+  <g>
+    <rect x="826" y="142" width="134" height="110" rx="6" ry="6" fill="#eef3fb" stroke="#345e98" stroke-width="1.35"/>
+    <text x="893.0" y="160.2" font-family="DejaVu Sans" font-size="11.0" fill="#345e98" text-anchor="middle" font-weight="bold">Score Once</text>
+    <line x1="836" y1="166.8" x2="950" y2="166.8" stroke="#345e98" stroke-opacity="0.22" stroke-width="0.8"/>
+    <text x="893.0" y="180.8" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="middle">Freeze final class</text>
+    <text x="893.0" y="194.6" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="middle">Run private method</text>
+    <text x="893.0" y="208.4" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="middle">&amp; class tests once</text>
+    <text x="893.0" y="222.2" font-family="DejaVu Sans" font-size="9.9" fill="#32465a" text-anchor="middle">No feedback path</text>
+    <text x="893.0" y="236.0" font-family="DejaVu Sans" font-size="9.9" fill="#607789" text-anchor="middle" font-style="italic">RQ4: 11/12 reuse</text>
+  </g>
+  <g>
+    <rect x="826" y="276" width="134" height="86" rx="6" ry="6" fill="#ffffff" stroke="#345e98" stroke-width="1.05"/>
+    <text x="893.0" y="294.2" font-family="DejaVu Sans" font-size="11.0" fill="#345e98" text-anchor="middle" font-weight="bold">Paired Audit</text>
+    <line x1="836" y1="300.8" x2="950" y2="300.8" stroke="#345e98" stroke-opacity="0.22" stroke-width="0.8"/>
+    <text x="893.0" y="314.8" font-family="DejaVu Sans" font-size="9.8" fill="#32465a" text-anchor="middle">Private pass Y<tspan dy="2.4" font-size="7.8" font-style="italic">is</tspan><tspan dy="-2.4">&#8203;</tspan></text>
+    <text x="893.0" y="328.8" font-family="DejaVu Sans" font-size="9.8" fill="#32465a" text-anchor="middle">Total &amp; repair</text>
+    <text x="893.0" y="342.8" font-family="DejaVu Sans" font-size="9.8" fill="#32465a" text-anchor="middle">tokens (T<tspan dy="2.4" font-size="7.8" font-style="italic">is</tspan><tspan dy="-2.4">&#8203;</tspan>, R<tspan dy="2.4" font-size="7.8" font-style="italic">is</tspan><tspan dy="-2.4">&#8203;</tspan>)</text>
+    <text x="893.0" y="356.8" font-family="DejaVu Sans" font-size="9.8" fill="#32465a" text-anchor="middle">Outcome &amp; scope</text>
+  </g>
+  </g>
+  <g id="connectors">
+  <g>
+    <path d="M 93.0 80.5 L 93.0 87.1" fill="none" stroke="#193851" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="butt"/>
+    <polygon points="93.0,91.0 90.2,85.6 95.8,85.6" fill="#193851"/>
+  </g>
+  <g>
+    <path d="M 93.0 164.0 L 93.0 178.5" fill="none" stroke="#607789" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="butt"/>
+    <polygon points="93.0,183.0 89.8,176.8 96.2,176.8" fill="#607789"/>
+  </g>
+  <g>
+    <path d="M 93.0 292.0 L 93.0 308.5" fill="none" stroke="#607789" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="5 3.5"/>
+    <polygon points="93.0,313.0 89.8,306.8 96.2,306.8" fill="#607789"/>
+  </g>
+  <g>
+    <path d="M 166.0 232.0 L 183.0 232.0 L 183.0 96.0 L 194.5 96.0" fill="none" stroke="#193851" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="butt"/>
+    <polygon points="199.0,96.0 192.8,92.8 192.8,99.2" fill="#193851"/>
+  </g>
+  <g>
+    <path d="M 280.0 124.0 L 280.0 132.5" fill="none" stroke="#193851" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="butt"/>
+    <polygon points="280.0,136.5 277.1,130.9 282.9,130.9" fill="#193851"/>
+  </g>
+  <g>
+    <path d="M 334.0 158.0 L 367.0 158.0 L 367.0 40.0 L 893.0 40.0 L 893.0 136.5" fill="none" stroke="#00786c" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="butt"/>
+    <polygon points="893.0,141.0 889.8,134.8 896.2,134.8" fill="#00786c"/>
+  </g>
+  <g>
+    <rect x="339.7" y="138.0" width="20.6" height="16.0" rx="3.5" fill="#f8fafc" stroke="none"/>
+    <text x="350.0" y="149.1" font-family="DejaVu Sans" font-size="8.9" fill="#00786c" text-anchor="middle" font-weight="bold">Yes</text>
+  </g>
+  <g>
+    <rect x="441.0" y="32.0" width="338.0" height="16.0" rx="3.5" fill="#ffffff" stroke="#bdd8d3" stroke-width="0.75"/>
+    <text x="610.0" y="43.1" font-family="DejaVu Sans" font-size="9.1" fill="#00786c" text-anchor="middle" font-weight="bold">Public pass / draft timeout → bypass repair (keep incumbent)</text>
+  </g>
+  <g>
+    <path d="M 280.0 179.0 L 280.0 193.0" fill="none" stroke="#193851" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="butt"/>
+    <polygon points="280.0,197.0 277.1,191.4 282.9,191.4" fill="#193851"/>
+  </g>
+  <g>
+    <rect x="289.3" y="180.0" width="15.4" height="16.0" rx="3.5" fill="#f8fafc" stroke="none"/>
+    <text x="297.0" y="191.1" font-family="DejaVu Sans" font-size="8.9" fill="#b34b24" text-anchor="middle" font-weight="bold">No</text>
+  </g>
+  <g>
+    <path d="M 280.0 280.0 L 280.0 294.5" fill="none" stroke="#193851" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="butt"/>
+    <polygon points="280.0,299.0 276.8,292.8 283.2,292.8" fill="#193851"/>
+  </g>
+  <g>
+    <path d="M 360.0 340.0 L 390.5 340.0" fill="none" stroke="#00786c" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="butt"/>
+    <polygon points="395.0,340.0 388.8,336.8 388.8,343.2" fill="#00786c"/>
+  </g>
+  <g>
+    <path d="M 377.0 340.0 L 377.0 195.0 L 390.5 195.0" fill="none" stroke="#345e98" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="butt"/>
+    <polygon points="395.0,195.0 388.8,191.8 388.8,198.2" fill="#345e98"/>
+  </g>
+  <g>
+    <path d="M 377.0 195.0 L 377.0 97.0 L 390.5 97.0" fill="none" stroke="#77568c" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="5 3.5"/>
+    <polygon points="395.0,97.0 388.8,93.8 388.8,100.2" fill="#77568c"/>
+  </g>
+  <g>
+    <path d="M 516.0 126.0 L 516.0 138.5" fill="none" stroke="#77568c" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="5 3.5"/>
+    <polygon points="516.0,143.0 512.8,136.8 519.2,136.8" fill="#77568c"/>
+  </g>
+    <circle cx="377" cy="340" r="2.8" fill="#b34b24"/>
+  <g>
+    <path d="M 636.0 195.0 L 652.5 195.0" fill="none" stroke="#345e98" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="butt"/>
+    <polygon points="657.0,195.0 650.8,191.8 650.8,198.2" fill="#345e98"/>
+  </g>
+  <g>
+    <path d="M 636.0 286.0 L 652.5 286.0" fill="none" stroke="#00786c" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="butt"/>
+    <polygon points="657.0,286.0 650.8,282.8 650.8,289.2" fill="#00786c"/>
+  </g>
+  <g>
+    <path d="M 778.0 192.0 L 820.5 192.0" fill="none" stroke="#00786c" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="butt"/>
+    <polygon points="825.0,192.0 818.8,188.8 818.8,195.2" fill="#00786c"/>
+  </g>
+  <g>
+    <rect x="785.6" y="166.0" width="32.8" height="16.0" rx="3.5" fill="#ffffff" stroke="#bdd8d3" stroke-width="0.75"/>
+    <text x="802.0" y="177.1" font-family="DejaVu Sans" font-size="8.9" fill="#00786c" text-anchor="middle" font-weight="bold">Pass</text>
+  </g>
+  <g>
+    <path d="M 718.0 304.0 L 718.0 418.0 L 326.0 418.0 L 326.0 393.5" fill="none" stroke="#607789" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="butt"/>
+    <polygon points="326.0,389.0 322.8,395.2 329.2,395.2" fill="#607789"/>
+  </g>
+  <g>
+    <rect x="353.4" y="410.0" width="337.2" height="16.0" rx="3.5" fill="#ffffff" stroke="#cfd9e2" stroke-width="0.75"/>
+    <text x="522.0" y="421.1" font-family="DejaVu Sans" font-size="9.0" fill="#32465a" text-anchor="middle">Still failing → update diagnostics &amp; stall state (next round)</text>
+  </g>
+  <g>
+    <path d="M 236.0 388.0 L 236.0 446.0 L 791.0 446.0 L 791.0 228.0 L 820.5 228.0" fill="none" stroke="#b34b24" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="5 3.5"/>
+    <polygon points="825.0,228.0 818.8,224.8 818.8,231.2" fill="#b34b24"/>
+  </g>
+  <g>
+    <rect x="326.4" y="438.0" width="391.2" height="16.0" rx="3.5" fill="#ffffff" stroke="#e9c8ba" stroke-width="0.75"/>
+    <text x="522.0" y="449.1" font-family="DejaVu Sans" font-size="9.0" fill="#b34b24" text-anchor="middle">Max rounds, token budget, or RQ4 early stop → freeze retained incumbent</text>
+  </g>
+  <g>
+    <path d="M 893.0 252.0 L 893.0 270.5" fill="none" stroke="#345e98" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="butt"/>
+    <polygon points="893.0,275.0 889.8,268.8 896.2,268.8" fill="#345e98"/>
+  </g>
+  <g>
+    <path d="M 893.0 362.0 L 893.0 371.4" fill="none" stroke="#345e98" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="butt"/>
+    <polygon points="893.0,375.0 890.4,370.0 895.6,370.0" fill="#345e98"/>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+group,policy,prior_step,code_limit
+A,Draft,Initial generation,2048
+B,Whole-Class,None,2048
+D,Method-First,AST localization,520 or 2048
+E,Text-Plan,Text plan (260),2048
+F,SysML-Plan,Two diagrams (2 x 220),2048

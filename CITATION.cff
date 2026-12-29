@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite this replication package and the accompanying IST manuscript."
 type: software
-title: "Method-First or Whole-Class Repair? An Empirical Study of LLM-Generated Classes"
+title: "RepairScope: Token Costs and Test Outcomes in Iterative Class-Level Code Generation"
 license: MIT
 authors:
   - family-names: Hu

@@ -36,3 +36,5 @@ credentials*
 *.tmp
 paper_jss/
 .agents/
+
+output/

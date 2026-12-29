@@ -1,0 +1,12 @@
+model,task_id,initial_failing_methods,A_total_tokens,B_total_tokens,D_total_tokens,B_private,D_private,B_changed_method_asts,D_changed_method_asts,D_code_length
+local,ClassEval_19,2,486,2312,1536,0,1,0,1,0
+local,ClassEval_25,1,851,3023,1693,0,1,0,1,0
+local,ClassEval_54,2,1569,5039,2332,0,1,0,1,0
+local,ClassEval_62,1,506,1906,881,0,1,0,1,0
+local,ClassEval_98,2,806,3153,1681,0,1,0,1,0
+qwen38,ClassEval_21,1,1111,3797,1750,0,1,0,1,0
+qwen38,ClassEval_43,1,1513,2851,3456,1,0,1,0,2
+qwen38,ClassEval_55,1,889,2350,2745,1,0,1,0,0
+qwen38,ClassEval_73,2,1177,4009,2568,1,0,2,0,1
+qwen38,ClassEval_78,1,725,3225,2331,0,1,0,1,0
+qwen38,ClassEval_88,2,946,2390,1753,1,0,1,1,0

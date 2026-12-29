@@ -1,0 +1,9 @@
+strategy,passed,variant_only,default_only,prompt_tokens,completion_tokens,total_tokens,delta_tokens_vs_full_pct
+Direct,44,7.0,14.0,71137,99460,170597,35.01
+Default Cascade,51,,,80166,46190,126356,0.0
+Two-round estimate,51,,,78257,45478,123735,-2.07
+No diagnostic stopping,52,7.0,6.0,90789,52156,142945,13.13
+Whole-class requests,54,7.0,4.0,103632,61579,165211,30.75
+Original prompt and larger limit,55,12.0,8.0,91123,114084,205207,62.4
+Coordinated revision,54,7.0,4.0,92718,50765,143483,13.55
+Coordinated revision with diagrams,55,7.0,3.0,107989,54441,162430,28.55

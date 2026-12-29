@@ -1,0 +1,13 @@
+model,benchmark,direct,adaptive
+local,classeval,31,41
+local,classevaltdd,32,38
+local,classevalpro,67,106
+qwen38,classeval,43,71
+qwen38,classevaltdd,43,72
+qwen38,classevalpro,155,271
+api,classeval,47,68
+api,classevaltdd,53,71
+api,classevalpro,180,269
+kimi25,classeval,39,71
+kimi25,classevaltdd,44,72
+kimi25,classevalpro,166,260

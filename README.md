@@ -1,232 +1,69 @@
-# Method-First or Whole-Class Repair? An Empirical Study of LLM-Generated Classes
+# RepairScope
 
-Research software and experimental data for a manuscript prepared for *Information and Software Technology* (IST, Elsevier).
+**Token Costs and Test Outcomes in Iterative Class-Level Code Generation**  
+[中文使用说明 (Chinese README)](README-CN.md)
 
-Baokun Hu, Kehao Mao, Ruixing Lin, Dibin Zhou, Zhihua Li, Guanyu Lu and Zewen Li<br>
-School of Information Science and Technology, Hangzhou Normal University, China<br>
-Correspondence: Baokun Hu (Bourne@hznu.edu.cn)
+Replication package for *Where do the tokens go? An empirical study of repair scope in iterative LLM class-level code generation* by Baokun Hu, Kehao Mao, Ruixing Lin, Dibin Zhou, Zhihua Li, Guanyu Lu and Zewen Li.
 
-This repository implements a two-stage selective repair workflow for LLM-based
-class-level code generation. Stage 1 generates a compact shared draft (`Group A`),
-cleans unittest diagnostics, builds an AST call and shared-attribute dependency
-graph, applies surgical method-level AST splicing with fixed-rule whole-class
-fallback (`Group D`), and enforces a monotonic public-test guard. Stage 2
-(`score_controlled_tdd.py`) verifies `draft_sha256` parity and scores frozen
-candidates once on held-out private tests. The repository also retains archived
-workflow-level **Cascaded** evaluations across four LLMs and three public
-benchmarks.
+RepairScope is the name of this software and data package. It covers the paired repair policies, the separate Cascade comparison and the earlier adaptive workflow. The original repository identifier [method-first-class-repair](https://github.com/MKH99918/method-first-class-repair) is retained for traceability.
 
-## Verify the archived results offline
+## Reproduce from archived data
 
-Use Python 3.10 or later from the repository root. Both commands use only the
-standard library. They require no model, service credentials or benchmark downloads
-and never execute generated programs.
+From this directory, use Python 3.13 (tested with 3.13.5). With dependencies installed, the replication scripts require neither a model nor benchmark downloads. They do not execute generated code.
 
-```bash
-python reproduce.py
-python verify_cascaded.py
-```
+    python -m pip install -r requirements.txt
+    python replicate.py all
 
-The first command rebuilds six CSV reports from 4,600 archived outcomes in 30
-configurations. The second checks 2,000 paired comparisons and the ClassEval
-ablations against the supplied reports. The 4,500 rows in
-[data/cascaded_outcomes.csv](data/cascaded_outcomes.csv) comprise 4,000 paired
-run records plus 500 ablation records. These counts include repeated uses of the
-same tasks. The local ClassEval-Pro Direct run has only an aggregate token count
-(659,365). The verification script reads that value from the archived summary.
+The last command checks the archived records, exports CSV tables and generates vector figures in output/. No input table or original figure is overwritten. For Figure 1 PDF export, install Chrome or Chromium or set CHROME_PATH to its executable. Without a browser, the script still produces the SVG. The reference PDF is included. Use DejaVu Sans for SVG editing.
 
-| IST manuscript | Repository files | Scope |
-|---|---|---|
-| Table 1 | `cascaded_engine.py`, `run_controlled_tdd.py`, `settings.ini` | Fixed pipeline parameters and soft budget threshold |
-| Table 2 | [controlled_tdd_local_summary.csv](reports/controlled_tdd_local_summary.csv), [controlled_tdd_qwen38_summary.csv](reports/controlled_tdd_qwen38_summary.csv) | Study 1: Held-out private-test outcomes (A/B/D/E/F) |
-| Table 3 | [controlled_tdd_local_paired.csv](reports/controlled_tdd_local_paired.csv), [controlled_tdd_qwen38_paired.csv](reports/controlled_tdd_qwen38_paired.csv) | Study 1: Paired bootstrap 95% CIs and exact McNemar tests |
-| Table 4 | `run_controlled_tdd.py`, `score_controlled_tdd.py` | Study 1: Exhaustive failing-method strata and C vs. D divergence |
-| Table 5 | [pareto_master_4models.csv](reports/pareto_master_4models.csv) | Study 2: 2,000 paired cascaded runs (4 LLMs x 3 benchmarks) |
-| Table 6 | [ablation_ch4_qwen38_classeval.csv](reports/ablation_ch4_qwen38_classeval.csv) | Study 3: Strategy trade-offs on ClassEval (Qwen3.8-Flash) |
-| Legacy archive | [table2.csv](reports/table2.csv)--[table5.csv](reports/table5.csv), [paired.csv](reports/paired.csv), [local_tdd.csv](reports/local_tdd.csv) | Retained offline verification archive |
+| Command | Purpose |
+| --- | --- |
+| python replicate.py integrity | Check the release against SHA256SUMS before editing |
+| python replicate.py archive | Standard-library checks of the earlier and Cascade archives |
+| python replicate.py verify | Recompute paired tests and six primary bootstrap intervals |
+| python replicate.py tables | Write Tables 1–7 and two RQ2 breakdowns to output/tables |
+| python replicate.py figures | Generate Figures 1–6 in output/figures |
 
-The filenames and manifest IDs preserve the original experiment numbering.
-See [DATA.md](DATA.md) for field definitions, test access and source datasets.
-
-## Controlled ClassEval-TDD study (Study 1, held-out private tests)
-
-| Model | A (Draft) | B (Whole-Class) | D (Method-First AST) | E (Text Plan) | F (Dual SysML) | D vs. B Tokens |
-|---|---:|---:|---:|---:|---:|---:|
-| Qwen2.5-Coder-7B (Local) | 31% (95.0k) | 35% (251.0k) | **40% (189.6k)** | 35% (342.9k) | 34% (351.7k) | **-24.45% (-39.35% repair)** |
-| Qwen3.8-Flash (Cloud) | 47% (112.4k) | 56% (234.5k) | **54% (188.8k)** | 53% (293.2k) | 54% (317.4k) | **-19.50% (-37.46% repair)** |
-
-All arms start from identical SHA-256-verified Group A drafts, use only public tests
-during repair under a 3,600-token pre-call continuation threshold (max 2 repair rounds),
-and are scored once on unseen private method and class tests. Neither B nor D caused
-any observed private regression relative to A (E had 1 regression on each model).
-
-## Cascaded versus single-pass generation (Study 2)
-
-| Model | Direct | Cascaded | Change (pp) | Total token reduction |
-|---|---:|---:|---:|---:|
-| Qwen2.5-Coder-7B | 28.78% | 34.56% | +5.78 | 4.59% |
-| Qwen3.8-Flash | 46.44% | 57.11% | +10.67 | 15.25% |
-| DeepSeek-V4.1-Flash | 55.33% | 63.78% | +8.44 | 2.45% |
-| Kimi K2.5 | 46.89% | 57.56% | +10.67 | 8.65% |
-
-Pass rates give each benchmark equal weight. Token totals pool 500 instances per
-model. Nine of the twelve model–benchmark comparisons improved on both measures.
-Only local ClassEval-TDD used separate public tests for repair and private tests
-for scoring. Other results measure success on tests available during repair.
-Full and Cascaded comparisons use separate baseline runs.
-
-## Credential handling
-
-Cloud inference reads `VSYS_API_KEY` and `VSYS_BASE_URL` at runtime. Supply them
-only to the inference process through a trusted secret manager or a temporary
-environment. Use a trusted HTTPS endpoint with no key in the URL. HTTP is
-accepted only on loopback. Local Ollama uses a non-secret SDK placeholder.
-Keep credentials out of configuration files, notebooks, command arguments,
-Git history and issue reports.
-
-The three benchmark adapters pass a minimal environment to child processes.
-This limits accidental credential inheritance. Generated programs still run
-under the caller's OS permissions. For untrusted code, use an isolated disposable
-environment without personal files, host credentials or unrestricted networking.
-Keep the real provider key outside that environment behind a restricted proxy.
-Raw run files may contain test code and model responses. Keep them private.
-
-With the client dependencies installed, run `python test_isolation.py` for
-offline checks using synthetic credentials and a simulated provider error.
-
-## Run a new experiment
-
-These commands require a separate environment. The machine used for packaging ran
-Python 3.13.5 on Windows. The SDK version in requirements.txt records this environment.
-Install the dependencies required by the selected benchmark separately. Changes
-in the environment or model service can affect pass rates even at temperature zero.
-
-1. Use an isolated, disposable environment for new generation runs. Candidates are
-   untrusted Python programs. A subprocess and a timeout do not provide a security
-   boundary. Keep personal files and credentials out of reach of candidate code.
-   For remote inference use a restricted external proxy with a disposable token.
-2. Install the client with `python -m pip install -r requirements.txt`.
-3. Obtain the three inputs following DATA.md. Run `python experiment.py --check`.
-4. Run `python experiment.py` to list the 30 archived configuration IDs. Specifying an ID alone
-   prints its command without invoking any service.
-5. For remote runs, set VSYS_BASE_URL and VSYS_API_KEY in the environment for
-   the appropriate OpenAI-compatible endpoint. Confirm the provider accepts the
-   model name in data/manifest.json. Remote calls may incur charges.
-   For local runs, serve qwen2.5-coder:7b with Ollama at 127.0.0.1:11434.
-
-```text
-python experiment.py qwen38-classeval-adaptive
-python experiment.py qwen38-classeval-adaptive --execute
-python experiment.py local-classevaltdd-no_sysml --execute
-python experiment.py local-classevaltdd-adaptive --execute
-```
-
-Run one configuration at a time. New outputs go to runs/. Archive a previous
-output before repeating it. The local TDD final results end in _scored.csv.
-The offline analysis always reads the frozen outcomes, never new run files.
-The three run_classeval scripts implement the dataset adapters. run_local.py
-sets up Ollama and the local scoring protocol. run_classeval_baselines.py
-and run_ablation.py implement the additional comparisons. The three prompt
-templates are in prompts/. Model requests are sequential.
-
-## Controlled ClassEval-TDD runs (Stage 1 / Stage 2 separated)
-
-```bash
-# Stage 1 (public tests only; zero private-test access)
-python run_controlled_tdd.py --model qwen38 --stage draft
-python run_controlled_tdd.py --model qwen38 --stage diagnose
-python run_controlled_tdd.py --model qwen38 --stage repair --groups B,D,E,F
-
-# Stage 2 (verify draft_sha256 parity and score frozen code once on private tests)
-python score_controlled_tdd.py --model qwen38
-```
-
-Use `--model local` for local Ollama (`qwen2.5-coder:7b`).
-
-## Cascaded runs
-
-After preparing the benchmark files, run these commands in a fresh, isolated
-working copy. The first uses a remote endpoint and can incur charges. The second
-uses a local Ollama service. Both execute generated code.
-
-```bash
-python run_classeval.py --model qwen3.8-flash --ablation cascaded --tag qwen38
-python run_local.py classevaltdd cascaded
-```
-
-See `python run_cascaded_ablation.py --help` for the variant names. Archive the effective
-settings with every new run. The supplied default settings and historical
-Tier-2 configurations differ. Use the frozen reports for the paper comparisons.
-
-## Interactive visualization UI
-
-[app.py](app.py) provides a Streamlit interface (currently in Chinese) with two tabs:
-
-1. **White-box generation and verification pipeline** — step through SysML diagram
-   generation, complexity routing, code synthesis, unit testing and cascaded repair
-   for a task from ClassEval, ClassEval-TDD or ClassEval-Pro (once downloaded per
-   [DATA.md](DATA.md)), or for a custom class skeleton. The sidebar supports local
-   Ollama (`qwen2.5-coder:7b`) and OpenAI-compatible cloud presets (Qwen3.8-Flash,
-   DeepSeek-V4.1-Flash, Kimi K2.5, or a custom endpoint), reading `VSYS_BASE_URL`
-   and `VSYS_API_KEY` as defaults when set.
-2. **Pareto and ablation dashboard** — visualizes the archived CSVs in `reports/`
-   (`pareto_master_4models.csv`, `ablation_ch4_qwen38_classeval.csv` and
-   `table3.csv`) without requiring a model endpoint or benchmark downloads.
-
-Install the UI dependencies via [requirements-ui.txt](requirements-ui.txt) and
-launch from the repository root:
-
-```bash
-python -m pip install -r requirements-ui.txt
-streamlit run app.py
-```
-
-Running unit tests in the UI executes generated Python code under the caller's OS
-permissions, so use an isolated environment for untrusted runs. PlantUML diagram
-previews encode the diagram source into a request URL for
-`https://www.plantuml.com/plantuml/svg/`.
+All subcommands are offline analyses. The separate inference entry points in experiments/ are excluded from the default pipeline. The precomputed [tables](tables/) and [figures](figures/) allow inspection without Python.
 
 ## Repository layout
 
 ```text
 .
-├── app.py                        # Streamlit interactive UI and experiment dashboard
-├── cascaded_engine.py            # Selective AST repair engine (dependency graph, splicing, guard)
-├── run_controlled_tdd.py         # Stage 1 controlled ClassEval-TDD runner (public tests only)
-├── score_controlled_tdd.py       # Stage 2 independent private-test scorer (draft_sha256 verified)
-├── generate_feedback.py          # SysML/UML diagram generation and helper utilities
-├── utils.py                      # OpenAI-compatible client, config and completion helpers
-├── execution_env.py              # Minimal subprocess environment helper
-├── settings.ini                  # Default evaluation, routing and cascaded parameters
-├── prompts/                      # SysML activity, state machine and code prompt templates
-├── reproduce.py                  # Offline rebuild of legacy archived CSV reports
-├── verify_cascaded.py            # Offline verification of Cascaded and ablation reports
-├── analyze_pareto.py             # Pareto summary report generator
-├── experiment.py                 # Manifest-driven experiment launcher
-├── run_classeval*.py             # ClassEval, ClassEval-TDD, ClassEval-Pro and baseline runners
-├── run_local.py                  # Local Ollama runner and TDD scoring protocol
-├── run_ablation.py               # Legacy workflow ablation runner
-├── run_cascaded_ablation.py      # Cascaded ablation runner
-├── test_isolation.py             # Offline credential and environment isolation tests
-├── paper_ist/                    # IST manuscript source, bibliography, and SVG/PDF figure generator
-├── data/                         # Archived outcomes (outcomes.csv, cascaded_outcomes.csv) & manifest.json
-├── reports/                      # CSV summary tables referenced in the manuscript and UI
-├── requirements.txt              # Core inference client dependency
-├── requirements-ui.txt           # Optional Streamlit visualization UI dependencies
-├── DATA.md                       # Field definitions, protocols and upstream dataset links
-├── CITATION.cff                  # Machine-readable citation metadata
-├── LICENSE                       # MIT License for repository source code
-└── SHA256SUMS                    # Archived release checksums
+├── replicate.py          # Offline replication entry point (integrity, archive, verify, tables, figures)
+├── analysis/             # Statistical checks, table exports, and vector figure scripts (Figs. 1–6)
+├── experiments/          # Controlled ClassEval-TDD and Cascade harnesses, prompts, data, and reports
+├── figures/              # Precomputed vector figures (PDF/ and editable SVG/)
+├── tables/               # Precomputed manuscript tables (T1–T7) and RQ2 partitions
+├── EXPERIMENTS.md        # Experiment code map and optional live-inference instructions
+├── CITATION.cff          # Software citation metadata
+└── SHA256SUMS            # Release checksum manifest
 ```
 
-## Attribution and license
+## Paper map
 
-The original implementation credits StructGen as a starting point. Repository
-source code is released under the [MIT License](LICENSE). Third-party benchmark
-inputs remain subject to their respective licenses and terms.
+| Manuscript item | Source and interpretation |
+| --- | --- |
+| Figure 1 | analysis/generate_framework_svg.py illustrates both workflows. RQ1–3 and RQ4 use different continuation rules. |
+| Figure 2 and Table 1 | experiments/run_controlled_tdd.py freezes A, diagnoses failures and applies B, D, E or F. experiments/score_controlled_tdd.py handles private scoring. The diagram is in analysis/figures.py. |
+| RQ1, Tables 2–3 | experiments/data/study1_audit.csv and experiments/reports/controlled_tdd_* contain task records and paired statistics. analysis/verify.py checks all pass counts, costs and exact tests, then recomputes the six primary intervals. Table 3 exports those verified contrasts. |
+| RQ2, Figures 3–4 and Table 4 | analysis/tables.py and analysis/figures.py partition the same token difference by final outcome and initial failure scope. See tables/RQ2_disagreements.csv for the eleven discordant observations. |
+| RQ3, Figure 5 and Table 2 | Compare the two planning procedures E and F against whole-class revision B. Include planning calls in expenditure. |
+| RQ4, Figure 6 and Table 5 | experiments/data/cascaded_outcomes.csv, reports under experiments/reports/ and experiments/verify_cascaded.py. The heatmap uses the validated macro report's benchmark rows. |
+| Table 6 | The ablation report and matched task outcomes supply the seven executed variants. The two-round estimate removes terminal diagram expenditure retrospectively. |
+| Table 7 | experiments/data/outcomes.csv and experiments/reproduce.py. Follow original run IDs in experiments/data/manifest.json. The historical CSV numbers are not current table numbers. |
 
-## Citation
+## Interpreting the records
 
-If you use VSysAgent or this replication package in your work, please cite the
-accompanying manuscript using the metadata in [CITATION.cff](CITATION.cff).
+* One hundred ClassEval-TDD classes per model yield 200 model–class pairs in the frozen-draft study. A is the draft, B whole-class revision, D method-first with fallback, E a text plan and F two diagrams. C is an optional diagnostic comparator outside the five reported policies. Private scoring is separate from the public feedback loop.
+* The incremental repair saving is 39.35% locally and 37.46% on Cloud Qwen. Total savings are 61,375 and 45,724 tokens. Among initially public-failing drafts, private failures common to B and D account for 75.7% and 71.8% of net savings. Grouping the same drafts by one or two mapped methods gives 95.2% and 93.9%. Do not add shares across the partitions.
+* The Cascade archive has 4,000 Direct/Cascade rows and 500 additional variant rows. Only Local 7B on ClassEval-TDD uses separate feedback and scoring tests in this comparison. The local Pro direct cost is an aggregate of 659,365 tokens. No per-task costs were imputed.
+* The earlier archive has 4,600 rows across 30 configurations. Its own baselines and model identifiers are retained. Duplicate copies from the two paper bundles are counted once.
+* The diagnostic table uses initial_failing_methods only on A_public=0 rows. Zero denotes an unmapped failure. Columns ending in code_length count output-limit events, not characters. Changed method ASTs compare the draft and retained implementation. A request for a full class need not change all its methods.
+* [analysis/audit.py](analysis/audit.py) documents the original derivation from private JSON logs. Its optional use requires those original files. They embed third-party tests and are omitted. Rechecking source digests or reconstructing per-method dependency graphs is outside the frozen CSV audit.
 
+## Implementation and provenance
+
+See [experiment notes](EXPERIMENTS.md) and [dataset provenance](experiments/DATA.md). This package preserves the controlled and Cascade implementations from the IST snapshot. It adds the task audit, current figure code, table exports and offline launcher. The repair CLI defaults to B,D,E,F to match Table 1. Output paths are separated from archived reports. The earlier dashboard, manuscripts, raw test suites and model transcripts are not part of this package.
+
+The original implementation credits StructGen as a starting point. Source code retains the supplied [MIT license](LICENSE). Third-party datasets are governed by their respective terms. See [CITATION.cff](CITATION.cff) for software attribution.
