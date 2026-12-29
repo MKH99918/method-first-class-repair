@@ -1,30 +1,31 @@
 # RepairScope
 
-**Token Costs and Test Outcomes in Iterative Class-Level Code Generation**  
-[中文使用说明 (Chinese README)](README-CN.md)
+**Token Costs and Test Outcomes in Iterative Class-Level Code Generation**
 
-Replication package for *Where do the tokens go? An empirical study of repair scope in iterative LLM class-level code generation* by Baokun Hu, Kehao Mao, Ruixing Lin, Dibin Zhou, Zhihua Li, Guanyu Lu and Zewen Li.
+Replication package for *Where do the tokens go? An empirical study of repair scope in iterative LLM class-level code generation* by Baokun Hu, Kehao Mao, Ruixing Lin, Dibin Zhou, Zhihua Li, Guanyu Lu, and Zewen Li.
 
-RepairScope is the name of this software and data package. It covers the paired repair policies, the separate Cascade comparison and the earlier adaptive workflow. The original repository identifier [method-first-class-repair](https://github.com/MKH99918/method-first-class-repair) is retained for traceability.
+RepairScope is the name of this software and data package. It covers the paired repair policies (RQ1–RQ3), the separate Cascade workflow comparison and ablations (RQ4), and the earlier six-round adaptive sensitivity benchmark. The original repository identifier [method-first-class-repair](https://github.com/MKH99918/method-first-class-repair) is retained for traceability.
 
 ## Reproduce from archived data
 
-From this directory, use Python 3.13 (tested with 3.13.5). With dependencies installed, the replication scripts require neither a model nor benchmark downloads. They do not execute generated code.
+From this directory, use Python 3.13 (tested with 3.13.5). With dependencies installed, the replication scripts require neither live LLM calls nor benchmark downloads, and they do not execute generated code.
 
-    python -m pip install -r requirements.txt
-    python replicate.py all
+```bash
+python -m pip install -r requirements.txt
+python replicate.py all
+```
 
-The last command checks the archived records, exports CSV tables and generates vector figures in output/. No input table or original figure is overwritten. For Figure 1 PDF export, install Chrome or Chromium or set CHROME_PATH to its executable. Without a browser, the script still produces the SVG. The reference PDF is included. Use DejaVu Sans for SVG editing.
+The second command verifies the archived records, exports CSV tables, and generates vector figures in `output/`. No archived table or reference figure is overwritten. For Figure 1 PDF export, install Chrome or Chromium or set `CHROME_PATH` to its executable; without a browser, the script still generates the editable SVG (and the reference PDF is included). Use `DejaVu Sans` when editing SVGs.
 
 | Command | Purpose |
 | --- | --- |
-| python replicate.py integrity | Check the release against SHA256SUMS before editing |
-| python replicate.py archive | Standard-library checks of the earlier and Cascade archives |
-| python replicate.py verify | Recompute paired tests and six primary bootstrap intervals |
-| python replicate.py tables | Write Tables 1–7 and two RQ2 breakdowns to output/tables |
-| python replicate.py figures | Generate Figures 1–6 in output/figures |
+| `python replicate.py integrity` | Verify all release files against `SHA256SUMS` |
+| `python replicate.py archive` | Standard-library checks of the earlier and Cascade archives |
+| `python replicate.py verify` | Recompute paired exact McNemar tests and six primary bootstrap intervals |
+| `python replicate.py tables` | Export Tables 1–7 and two RQ2 breakdowns to `output/tables/` |
+| `python replicate.py figures` | Generate Figures 1–6 in `output/figures/` |
 
-All subcommands are offline analyses. The separate inference entry points in experiments/ are excluded from the default pipeline. The precomputed [tables](tables/) and [figures](figures/) allow inspection without Python.
+All subcommands run offline analyses. Separate live-inference entry points under `experiments/` are excluded from the default pipeline. Precomputed [tables](tables/) and [figures](figures/) can be inspected directly without running Python.
 
 ## Repository layout
 
@@ -44,26 +45,26 @@ All subcommands are offline analyses. The separate inference entry points in exp
 
 | Manuscript item | Source and interpretation |
 | --- | --- |
-| Figure 1 | analysis/generate_framework_svg.py illustrates both workflows. RQ1–3 and RQ4 use different continuation rules. |
-| Figure 2 and Table 1 | experiments/run_controlled_tdd.py freezes A, diagnoses failures and applies B, D, E or F. experiments/score_controlled_tdd.py handles private scoring. The diagram is in analysis/figures.py. |
-| RQ1, Tables 2–3 | experiments/data/study1_audit.csv and experiments/reports/controlled_tdd_* contain task records and paired statistics. analysis/verify.py checks all pass counts, costs and exact tests, then recomputes the six primary intervals. Table 3 exports those verified contrasts. |
-| RQ2, Figures 3–4 and Table 4 | analysis/tables.py and analysis/figures.py partition the same token difference by final outcome and initial failure scope. See tables/RQ2_disagreements.csv for the eleven discordant observations. |
-| RQ3, Figure 5 and Table 2 | Compare the two planning procedures E and F against whole-class revision B. Include planning calls in expenditure. |
-| RQ4, Figure 6 and Table 5 | experiments/data/cascaded_outcomes.csv, reports under experiments/reports/ and experiments/verify_cascaded.py. The heatmap uses the validated macro report's benchmark rows. |
-| Table 6 | The ablation report and matched task outcomes supply the seven executed variants. The two-round estimate removes terminal diagram expenditure retrospectively. |
-| Table 7 | experiments/data/outcomes.csv and experiments/reproduce.py. Follow original run IDs in experiments/data/manifest.json. The historical CSV numbers are not current table numbers. |
+| Figure 1 | `analysis/generate_framework_svg.py` illustrates the unified framework across controlled policies (RQ1–RQ3) and Cascade (RQ4), distinguishing their continuation rules. |
+| Figure 2 and Table 1 | `experiments/run_controlled_tdd.py` freezes Draft (A), diagnoses public failures, and runs Whole-Class (B), Method-First (D), Text-Plan (E), or SysML-Plan (F); `experiments/score_controlled_tdd.py` performs isolated private scoring. The protocol diagram is generated by `analysis/figures.py`. |
+| RQ1, Tables 2–3 | `experiments/data/study1_audit.csv` and `experiments/reports/controlled_tdd_*` store per-class records and paired statistics. `analysis/verify.py` verifies all pass counts, token totals, exact McNemar tests, and 10,000-resample bootstrap intervals exported in Table 3. |
+| RQ2, Figures 3–4, and Table 4 | `analysis/tables.py` and `analysis/figures.py` partition the net token saving by paired private outcome and by initial public failure scope ($|F|$). See `tables/RQ2_disagreements.csv` for all 11 discordant observations (5 on Local 7B, 6 on Cloud Qwen). |
+| RQ3, Figure 5, and Table 2 | Compare pre-repair planning policies Text-Plan (E) and SysML-Plan (F) against unassisted Whole-Class revision (B), including planning tokens in repair expenditure. |
+| RQ4, Figure 6, and Table 5 | `experiments/data/cascaded_outcomes.csv`, reports under `experiments/reports/`, and `experiments/verify_cascaded.py` cover 2,000 paired model–task runs across four models and three benchmarks. |
+| Table 6 | Matched ablation report and task outcomes on 100 Cloud Qwen ClassEval tasks (seven executed variants plus the retrospective two-round estimate). |
+| Table 7 | `experiments/data/outcomes.csv` and `experiments/reproduce.py` summarize the earlier six-round adaptive sensitivity suite (4,600 runs across 30 configurations; see `experiments/data/manifest.json`). Historical report filenames in `experiments/reports/table*.csv` do not correspond to current manuscript table numbers. |
 
-## Interpreting the records
+## Key verified records and conventions
 
-* One hundred ClassEval-TDD classes per model yield 200 model–class pairs in the frozen-draft study. A is the draft, B whole-class revision, D method-first with fallback, E a text plan and F two diagrams. C is an optional diagnostic comparator outside the five reported policies. Private scoring is separate from the public feedback loop.
-* The incremental repair saving is 39.35% locally and 37.46% on Cloud Qwen. Total savings are 61,375 and 45,724 tokens. Among initially public-failing drafts, private failures common to B and D account for 75.7% and 71.8% of net savings. Grouping the same drafts by one or two mapped methods gives 95.2% and 93.9%. Do not add shares across the partitions.
-* The Cascade archive has 4,000 Direct/Cascade rows and 500 additional variant rows. Only Local 7B on ClassEval-TDD uses separate feedback and scoring tests in this comparison. The local Pro direct cost is an aggregate of 659,365 tokens. No per-task costs were imputed.
-* The earlier archive has 4,600 rows across 30 configurations. Its own baselines and model identifiers are retained. Duplicate copies from the two paper bundles are counted once.
-* The diagnostic table uses initial_failing_methods only on A_public=0 rows. Zero denotes an unmapped failure. Columns ending in code_length count output-limit events, not characters. Changed method ASTs compare the draft and retained implementation. A request for a full class need not change all its methods.
-* [analysis/audit.py](analysis/audit.py) documents the original derivation from private JSON logs. Its optional use requires those original files. They embed third-party tests and are omitted. Rechecking source digests or reconstructing per-method dependency graphs is outside the frozen CSV audit.
+* **Frozen-draft controlled study (RQ1–RQ3):** 100 ClassEval-TDD Python classes per model yield 200 model–class pairs across Local 7B (`Qwen2.5-Coder-7B`) and Cloud Qwen (`Qwen3.8-Flash`). Archive identifiers map to Draft (A), Whole-Class (B), Method-First with fallback (D), Text-Plan (E), and SysML-Plan (F); `C` is an optional diagnostic comparator outside the five reported policies. Public tests guide up to two repair rounds, and held-out private suites score frozen final candidates once.
+* **Primary savings and partitions:** Relative to Whole-Class (B), Method-First (D) saves 61,375 tokens on Local 7B and 45,724 on Cloud Qwen—cutting total tokens by 24.45% and 19.50% (39.35% and 37.46% of repair-phase tokens)—while private passes shift from 35 to 40 ($p = 0.0625$) and from 56 to 54 ($p = 0.6875$). Classes solved by neither policy account for 75.7% and 71.8% of net savings; drafts implicating one or two methods ($|F| \in \{1, 2\}$) account for 95.2% and 93.9%. Because these two partitions group the same failing drafts differently, their shares sum to 100% independently and should not be added together.
+* **Complete workflows (RQ4):** The Cascade archive contains 4,000 Direct/Cascade rows (2,000 paired runs) plus 500 ablation variant rows. Only Local 7B on ClassEval-TDD separates public feedback from held-out private scoring in this suite (gaining 6 private passes for +3.03% extra tokens). For Local 7B on ClassEval-Pro, only the aggregate Direct total (659,365 tokens) is archived; no per-task token counts are imputed.
+* **Earlier sensitivity suite:** `experiments/data/outcomes.csv` contains 4,600 deduplicated class runs across 30 configurations, evaluated against their contemporary baselines and recorded endpoint identifiers.
+* **Diagnostic columns:** `initial_failing_methods` applies to `A_public = 0` rows, where `0` indicates an unlocalized failure on a failing class. Columns ending in `code_length` count output-limit truncation events rather than character counts. Method-level AST change counts compare the frozen draft against the retained candidate.
+* **Derived audit provenance:** [analysis/audit.py](analysis/audit.py) documents how `study1_audit.csv` was derived from raw run logs. Raw model transcripts embedding third-party benchmark tests are excluded to respect upstream licensing; re-hashing raw code or reconstructing per-method dependency graphs requires those excluded logs.
 
-## Implementation and provenance
+## Implementation, license, and citation
 
-See [experiment notes](EXPERIMENTS.md) and [dataset provenance](experiments/DATA.md). This package preserves the controlled and Cascade implementations from the IST snapshot. It adds the task audit, current figure code, table exports and offline launcher. The repair CLI defaults to B,D,E,F to match Table 1. Output paths are separated from archived reports. The earlier dashboard, manuscripts, raw test suites and model transcripts are not part of this package.
+See [EXPERIMENTS.md](EXPERIMENTS.md) for the experiment code map and optional live-inference setup, and [experiments/DATA.md](experiments/DATA.md) for benchmark acquisition and input checksums. The repair CLI defaults to `B,D,E,F` to match Table 1, and generated outputs write to separate paths without modifying archived reports.
 
-The original implementation credits StructGen as a starting point. Source code retains the supplied [MIT license](LICENSE). Third-party datasets are governed by their respective terms. See [CITATION.cff](CITATION.cff) for software attribution.
+The original implementation credits StructGen as a starting point. Source code is released under the [MIT License](LICENSE). Third-party benchmarks (ClassEval, ClassEval-TDD, and ClassEval-Pro) remain governed by their respective licenses. See [CITATION.cff](CITATION.cff) for software citation metadata.
